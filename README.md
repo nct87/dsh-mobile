@@ -24,6 +24,13 @@ gradle assembleDebug
 
 APK đầu ra: `app/build/outputs/apk/debug/app-debug.apk`.
 
+Trên GitHub, chạy workflow **Android APK** thủ công để tải APK từ Artifacts, hoặc đẩy tag phiên bản dạng `v*` để workflow tạo Release có APK đính kèm:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
 ## Logo và giấy phép
 
 Logo DeepSeek Harness được lấy từ `apps/web/public/icon-512.png` trong kho mã nguồn DeepSeek Harness. DSH Mobile là mã nguồn mở theo MIT; DeepSeek Harness được cấp phép MIT riêng. Xem [`LICENSE`](LICENSE).
