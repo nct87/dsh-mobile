@@ -24,11 +24,11 @@ import android.widget.TextView
 import android.widget.Toast
 
 class MainActivity : Activity() {
-    private val background = Color.rgb(16, 16, 18)
-    private val surface = Color.rgb(34, 34, 37)
-    private val foreground = Color.rgb(244, 244, 247)
-    private val muted = Color.rgb(164, 164, 174)
-    private val accent = Color.rgb(112, 151, 255)
+    private val uiBackgroundColor = Color.rgb(16, 16, 18)
+    private val uiSurfaceColor = Color.rgb(34, 34, 37)
+    private val uiForegroundColor = Color.rgb(244, 244, 247)
+    private val uiMutedColor = Color.rgb(164, 164, 174)
+    private val uiAccentColor = Color.rgb(112, 151, 255)
     private var webView: WebView? = null
     private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
 
@@ -49,7 +49,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(background)
+            setBackgroundColor(uiBackgroundColor)
             setPadding(dp(28), dp(28), dp(28), dp(28))
         }
         val logo = ImageView(this).apply {
@@ -63,28 +63,28 @@ class MainActivity : Activity() {
         root.addView(TextView(this).apply {
             text = "DSH Mobile"
             textSize = 26f
-            setTextColor(foreground)
+            setTextColor(uiForegroundColor)
             gravity = Gravity.CENTER
         }, matchWidth().apply { bottomMargin = dp(8) })
         root.addView(TextView(this).apply {
             text = "Kết nối tới Web UI của DeepSeek Harness"
             textSize = 15f
-            setTextColor(muted)
+            setTextColor(uiMutedColor)
             gravity = Gravity.CENTER
         }, matchWidth().apply { bottomMargin = dp(28) })
 
         val address = EditText(this).apply {
             setSingleLine(true)
             textSize = 16f
-            setTextColor(foreground)
-            setHintTextColor(muted)
+            setTextColor(uiForegroundColor)
+            setHintTextColor(uiMutedColor)
             hint = "http://192.168.1.10:3080"
             setText(prefill)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or
                 android.text.InputType.TYPE_TEXT_VARIATION_URI
             imeOptions = EditorInfo.IME_ACTION_GO
             setPadding(dp(16), 0, dp(16), 0)
-            setBackgroundColor(surface)
+            setBackgroundColor(uiSurfaceColor)
         }
         root.addView(address, matchWidth(dp(54)).apply { bottomMargin = dp(12) })
 
@@ -98,7 +98,7 @@ class MainActivity : Activity() {
         root.addView(TextView(this).apply {
             text = "Nhập địa chỉ máy chủ DSH. Nếu DSH chạy trên máy tính, hãy dùng địa chỉ IP trong mạng Wi-Fi thay vì localhost."
             textSize = 13f
-            setTextColor(muted)
+            setTextColor(uiMutedColor)
             gravity = Gravity.CENTER
         }, matchWidth().apply { topMargin = dp(20) })
 
@@ -127,13 +127,13 @@ class MainActivity : Activity() {
     private fun showWebView(url: String) {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(background)
+            setBackgroundColor(uiBackgroundColor)
         }
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(16), dp(4), dp(12), dp(4))
-            setBackgroundColor(background)
+            setBackgroundColor(uiBackgroundColor)
         }
         toolbar.addView(ImageView(this).apply {
             setImageResource(R.mipmap.ic_launcher)
@@ -142,20 +142,20 @@ class MainActivity : Activity() {
         toolbar.addView(TextView(this).apply {
             text = "DSH"
             textSize = 17f
-            setTextColor(foreground)
+            setTextColor(uiForegroundColor)
             setPadding(dp(10), 0, 0, 0)
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         toolbar.addView(Button(this).apply {
             text = "Máy chủ"
             textSize = 13f
-            setTextColor(accent)
-            setBackgroundColor(background)
+            setTextColor(uiAccentColor)
+            setBackgroundColor(uiBackgroundColor)
             setOnClickListener { showConnectionForm(url) }
         })
         root.addView(toolbar, matchWidth(dp(52)))
 
         val browser = WebView(this).apply {
-            setBackgroundColor(background)
+            setBackgroundColor(uiBackgroundColor)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.loadsImagesAutomatically = true
